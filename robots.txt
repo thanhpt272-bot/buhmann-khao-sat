@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://buhmann.io.vn/qr/sitemap.xml
