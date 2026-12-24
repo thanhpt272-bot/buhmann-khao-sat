@@ -211,9 +211,16 @@ input:not([type=checkbox]),select{height:52px}
 @media(max-width:374px){.o{font-size:15px}.ds.doi .o{font-size:14.5px}}
 @media(orientation:landscape) and (max-height:480px) and (min-width:600px){.app,.dang-lam .app,.dang-lam .app.dang-form,.dang-lam .app.dang-go{height:100vh;height:100svh;min-height:0;grid-template:auto minmax(0,1fr)/36% 64%}header{grid-column:1/-1}header img,.dang-lam header img{height:40px}main{overflow-y:auto}#tiep,.man>.chinh,form .chinh{position:static!important;box-shadow:0 5px 0 #7d2f00}.loi{bottom:auto;top:10px}#cu{height:50%;left:-22%}.moc svg{height:auto;width:56%}#bay span:nth-child(2){left:84%!important;top:14%!important}.xa i{height:34%}.gan i{height:22%}.hai{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* khi nằm trong landing: bỏ thanh logo, chiều cao theo nội dung trên điện thoại */
+.nhung header{height:0;padding:0;overflow:hidden}.nhung body,.nhung textarea{font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif}.nhung body{font-size:16px}.nhung h1,.nhung h2{letter-spacing:-.03em;font-weight:700;line-height:1.16}.nhung h1{font-size:clamp(24px,3.1vw,36px)}.nhung h2{font-size:clamp(21px,2.4vw,29px)}.nhung .o{font-size:15px}.nhung .ds.doi .o{font-size:14.5px}
+@media(max-width:859px){.nhung .app:not(.dang-go){min-height:560px;grid-template-rows:0 140px 1fr}.nhung .app.dang-go{min-height:560px}}
 </style>
 </head>
 <body>
+<script>
+/* chế độ nhúng: báo chiều cao và lúc sang câu mới cho trang mẹ, không gửi thông tin khách */
+if(self!==top&&new URLSearchParams(location.search).has("nhung")){document.documentElement.classList.add("nhung");{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap";document.head.append(l)}const gui=o=>parent.postMessage({khaoSat:1,...o},"*");window.scrollTo=()=>gui({cuon:1});addEventListener("DOMContentLoaded",()=>new ResizeObserver(e=>gui({cao:Math.ceil(document.getElementById("app").getBoundingClientRect().height)})).observe(document.getElementById("app")))}
+</script>
 <div class="app" id="app">
 <div class="nenform" aria-hidden="true"><div id="troi"></div>
 <svg class="songday" viewBox="0 0 1600 90"><path d="M0 40Q100 14 200 40T400 40Q500 14 600 40T800 40Q900 14 1000 40T1200 40Q1300 14 1400 40T1600 40V90H0Z"/></svg><svg class="songday hai2" viewBox="0 0 1600 90"><path d="M0 58Q100 40 200 58T400 58Q500 40 600 58T800 58Q900 40 1000 58T1200 58Q1300 40 1400 58T1600 58V90H0Z"/></svg>
@@ -302,15 +309,15 @@ const CAU=[
 /* Gợi ý sau khảo sát: chỉ dùng dữ kiện trường công bố trên buhmann.de */
 /* thông tin ngành theo từng trang ngành trên buhmann.de, đọc ngày 23/12/2026; qt: có lớp riêng cho sinh viên quốc tế
    Năm ngành còn lại trường không nêu rõ có nhận học sinh nước ngoài hay không, nên ghi là cần xác nhận */
-const VAO="Tương đương Abitur hoặc Fachhochschulreife của Đức. Tư vấn viên sẽ xác nhận điều kiện cho học sinh Việt Nam.",VQT="Đủ điều kiện vào đại học tại Đức, tiếng Đức từ B2",
+const VAO="Tương đương Abitur hoặc Fachhochschulreife của Đức. Tư vấn viên sẽ xác nhận điều kiện cho học sinh Việt Nam.",VQT="Tốt nghiệp THPT và tiếng Đức B1. Khóa tiếng tại trường giúp đạt B2 trước khi vào chương trình nghề",VBR="Tốt nghiệp THPT và tiếng Đức B1",
 NGANH={
 "Quản trị kinh doanh":{de:"Internationales Management",qt:1,tg:"3 năm, gồm nửa năm thực tập",hoc:"Kinh tế, nhân sự, quản lý dự án, tài chính, tiếng Đức, tiếng Anh, tiếng Tây Ban Nha",bang:"Geprüfte/-r Betriebswirt/-in, có thể học tiếp lên cử nhân và thạc sĩ"},
 "Marketing":{de:"Internationales Marketing",qt:1,tg:"3 năm, gồm nửa năm thực tập",hoc:"Nghiên cứu thị trường, marketing chiến lược, marketing dịch vụ, quản lý dự án, ngoại ngữ",bang:"Geprüfte/-r Betriebswirt/-in für Internationales Marketing"},
 "Du lịch":{de:"Internationaler Tourismus",tg:"3 năm",bang:"Geprüfte/-r Betriebswirt/-in và cử nhân liên kết với PFH Göttingen"},
 "Sự kiện, truyền thông":{de:"Event- & Medienmanagement",tg:"3 năm",hoc:"Tổ chức sự kiện, lễ hội, hội chợ, mạng xã hội, chiến dịch truyền thông",bang:"Geprüfte/-r Betriebswirt/-in và cử nhân liên kết với PFH Göttingen"},
-"Thiết kế đồ họa":{de:"Mediendesign & Visual Arts",tg:"2 năm tại Hannover, thêm 1 năm ở Anh hoặc Ireland để lấy bằng cử nhân",bang:"Trợ lý thiết kế được nhà nước công nhận, sau đó là cử nhân",vao:"Có vòng xét tuyển riêng. "+VAO},
-"Tin học kinh tế":{de:"Wirtschaftsinformatik",tg:"3 năm: 2 năm tại Hannover, 1 năm học từ xa kết hợp làm việc có lương",bang:"Cử nhân Tin học kinh tế hoặc Quản trị kinh doanh"},
-"Thể thao, sức khỏe":{de:"Sport- und Gesundheitsmanagement",tg:"3 năm",bang:"Geprüfte/-r Betriebswirt/-in và cử nhân liên kết với PFH Göttingen"}};
+"Thiết kế đồ họa":{de:"Mediendesign & Visual Arts",tg:"2 năm tại Hannover, thêm 1 năm ở Anh hoặc Ireland để lấy bằng cử nhân",bang:"Trợ lý thiết kế được nhà nước công nhận, sau đó là cử nhân",vao:VBR+". Có vòng xét tuyển riêng"},
+"Tin học kinh tế":{de:"Wirtschaftsinformatik",tg:"1 năm dự bị, sau đó 2 năm học nghề tại Hannover",hoc:"Kinh tế, quản trị, công nghệ thông tin, tiếng Đức chuyên ngành, luyện thi B2",bang:"Trợ lý thương mại chuyên về xử lý thông tin, có thể học tiếp lên cử nhân tại PFH Göttingen",vao:VBR},
+"Thể thao, sức khỏe":{de:"Sport- und Gesundheitsmanagement",tg:"3 năm, có thể học thêm 1,5 năm lấy bằng cử nhân",bang:"Geprüfte/-r Betriebswirt/-in, cử nhân tại PFH Göttingen nếu học tiếp",vao:VBR+", B2 khi học lên cử nhân"}};
 function the(k,mo){const n=NGANH[k],d=[["Thời gian",n.tg],["Khai giảng",n.qt?"Tháng 2 và tháng 9":"Tháng 9"],["Học phí",n.qt?"330 € mỗi tháng":"349 € mỗi tháng"],["Học gì",n.hoc],["Bằng cấp",n.bang],["Đầu vào",n.vao||(n.qt?VQT:VAO)]];
  return`<details class="nganh" ${mo?"open":""}><summary><span><b>${k}</b><small lang="de">${n.de}</small></span><em>${n.qt?330:349} €/tháng</em></summary>${n.qt?'<p class="qte">Có lớp riêng cho sinh viên quốc tế</p>':""}<dl>${d.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></details>`}
 function goiY(){
@@ -324,7 +331,7 @@ function goiY(){
  if(c.length&&!c.some(k=>NGANH[k].qt))p.push(["Nên xem thêm","Trường có hai ngành mở riêng cho sinh viên quốc tế là Quản trị kinh doanh và Marketing: 330 € mỗi tháng, khai giảng tháng 2 và tháng 9."]);
  if(p.length)h+=`<ul class="goiy">${p.map(li).join("")}</ul>`;
  h+=`<h3>Điều ${ai} băn khoăn</h3><ul class="goiy">${tl.ban_khoan.map(x=>li(DAP[x]||["Câu hỏi riêng của "+ai,"Tư vấn viên sẽ trả lời qua Zalo."])).join("")}</ul>`;
- return h+'<p class="nho">Theo buhmann.de, tháng 12 năm 2026. Trường có thể thay đổi học phí và điều kiện.</p>'}
+ return h+'<p class="nho">Theo brochure của trường và buhmann.de, tháng 12 năm 2026. Trường có thể thay đổi học phí và điều kiện.</p>'}
 const DAP={"Tổng chi phí và chứng minh tài chính":["Về chi phí","Học phí 330 € mỗi tháng với hai ngành quốc tế, 349 € với các ngành khác. Trường thu thêm 90 € ghi danh, 80 đến 180 € phí thi và khoảng 200 € tiền sách. Gia đình cần tính thêm sinh hoạt phí."],"Việc làm sau khi tốt nghiệp":["Về việc làm","Hai ngành quốc tế có nửa năm thực tập, giúp học viên làm quen với doanh nghiệp trước khi tốt nghiệp."],"Giá trị bằng cấp, uy tín của trường":["Về uy tín","Trường thành lập năm 1907, bằng được nhà nước công nhận và có đường học tiếp lên cử nhân."],"Tiếng Đức và cuộc sống xa nhà":["Về tiếng Đức","Hai ngành quốc tế yêu cầu B2 và có hỗ trợ thêm tiếng Đức trong khi học."],"Hồ sơ và visa":["Về hồ sơ","Trường yêu cầu đủ điều kiện vào đại học tại Đức. Tư vấn viên sẽ kiểm tra học bạ và bằng cấp trước khi làm hồ sơ."]};
 const ph=()=>(tl.vai_tro||[])[0]=="Phụ huynh";
 const $=s=>document.querySelector(s),man=$("#man"),app=$("#app"),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
