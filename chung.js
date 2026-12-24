@@ -8,19 +8,19 @@ function dem(o,m){const a=+o.dataset.so||m,t0=performance.now();o.dataset.so=m;c
 if($("#tong")){const tinh=()=>{const t=+$("[name=t]:checked").value;dem($("#tong"),t+36*330);$("#thanh").firstChild.style.flexGrow=t;$("#cach").textContent=(t?so(t)+" tiếng Đức + ":"")+"36 tháng × 330 €"};$$("[name=t]").forEach(r=>r.onchange=tinh);tinh()}
 /* tuyến 5 ga */
 if($("#ga")){const ga=[...document.querySelectorAll("#ga li")],nut=[...document.querySelectorAll(".chon button")],ketqua=document.querySelector("#ketqua");
-const LOI=["<b>Bạn bắt đầu từ ga đầu tiên.</b> Học đến B1 tại Việt Nam, sau đó còn 3 đến 6 tháng tiếng Đức tại trường và 3 năm học nghề. Hỏi sớm để chọn đúng kỳ khai giảng.",
-"<b>Bạn đã lên tàu.</b> Học tiếp đến B1 tại Việt Nam và chuẩn bị giấy tờ cùng lúc. Sau đó còn 3 đến 6 tháng tiếng Đức tại trường và 3 năm học nghề.",
-"<b>Bạn có thể vào khóa tiếng Đức tại trường.</b> Sau 3 đến 6 tháng là vào chương trình nghề 3 năm. Kỳ gần nhất phụ thuộc vào hồ sơ và visa của bạn.",
-"<b>Bạn có thể vào thẳng chương trình nghề.</b> Không cần khóa tiếng Đức tại trường, học 3 năm để có bằng Betriebswirt/-in."];
+const LOI=["<b>Mình bắt đầu từ ga đầu tiên nhé.</b> Bạn học đến A2 tại Việt Nam, sau đó sang trường học 6 tháng tiếng Đức rồi vào 3 năm học nghề. Hỏi sớm sẽ dễ chọn kỳ khai giảng hơn.",
+"<b>Có A2 là bạn lên tàu được rồi!</b> Bạn đăng ký khóa tiếng Đức 6 tháng tại trường, học xong thì vào 3 năm học nghề.",
+"<b>Bạn chỉ còn thiếu một chút thôi.</b> Khóa 3 tháng tại trường giúp bạn bù kỹ năng còn thiếu, sau đó vào 3 năm học nghề.",
+"<b>Bạn có thể vào thẳng chương trình nghề.</b> Đủ 4 kỹ năng B1 thì có thể không cần học khóa tiếng. Học 3 năm là có bằng Betriebswirt/-in."];
 let dang=nut[1];
 function to(g){ga.forEach((l,i)=>{l.classList.toggle("qua",i<g);l.classList.toggle("day",i==g);i==g?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current")});mo(g)}
 function ve(b){dang=b;const g=+b.dataset.g;nut.forEach(x=>x.setAttribute("aria-pressed",x==b));to(g);
- ketqua.innerHTML=LOI[b.dataset.t];window.gaDang=[g,b.dataset.t=="1"?1.5:0];window.diTau&&diTau(...gaDang)}
-nut.forEach(b=>b.onclick=()=>{ve(b);const v={2:"2400",3:"0"}[b.dataset.t]||"2400",r=$(`[name=t][value="${v}"]`);if(r){r.checked=true;r.onchange()}});
-const CT=[["w-tu-van","Học đến B1 tại Việt Nam",["Chọn ngành và kỳ học: tháng 2 hoặc tháng 9","Điều kiện nhập học: tốt nghiệp THPT","Thi chứng chỉ tiếng Đức B1","Hỏi rõ chi phí cùng gia đình"],"chuan-bi/","Lập kế hoạch chuẩn bị"],
-["t-trien-lam","Khóa tiếng Đức tại trường",["3 tháng: 1.200 €","6 tháng: 2.400 €","Mục tiêu B2 để vào chương trình nghề","Trường có trung tâm thi TELC"],"tieng-duc/","Xem khóa tiếng Đức"],
-["w-quan-tri","Năm 1 và năm 2",["Học thứ 2 đến thứ 6, từ 8:00 đến 14:15","Tiếng Đức hỗ trợ thêm trong học kỳ 1 đến 4","Thực tập 6 đến 8 tuần sau năm đầu","Chốt ngành ở học kỳ 4"],"nganh-hoc/","Xem các ngành"],
-["w-marketing","Năm 3",["Thực tập 6 tháng ở Đức hoặc nước khác","Học chuyên sâu Quản trị hoặc Marketing","Viết luận văn và thi tốt nghiệp","Có bằng để đi làm hoặc học tiếp"],"chi-phi/","Tính chi phí từng năm"],
+ ketqua.innerHTML=LOI[b.dataset.t];window.gaDang=[g,b.dataset.t=="2"?1.3:0];window.diTau&&diTau(...gaDang)}
+nut.forEach(b=>b.onclick=()=>{ve(b);const v={2:"1200",3:"0"}[b.dataset.t]||"2400",r=$(`[name=t][value="${v}"]`);if(r){r.checked=true;r.onchange()}});
+const CT=[["w-tu-van","Học đến A2 tại Việt Nam",["Chọn ngành và kỳ học: tháng 2 hoặc tháng 9","Điều kiện nhập học: tốt nghiệp THPT","Có A2 là đăng ký được khóa tại trường","Cùng gia đình xem trước chi phí"],"chuan-bi/","Lập kế hoạch chuẩn bị"],
+["t-trien-lam","Khóa tiếng Đức tại trường",["Có A2: khóa 6 tháng, 2.400 €","B1 thiếu kỹ năng: khóa 3 tháng, 1.200 €","Trường mở nhiều khóa trong năm","Có trung tâm thi TELC ngay tại trường"],"tieng-duc/","Xem khóa tiếng Đức"],
+["w-quan-tri","Năm 1 và năm 2",["Học thứ 2 đến thứ 6, từ 8:00 đến 14:15","Được hỗ trợ thêm tiếng Đức","Trường hỗ trợ tìm minijob theo quy định","Năm 2 thực tập ở doanh nghiệp trường giới thiệu"],"nganh-hoc/","Xem các ngành"],
+["w-marketing","Năm 3",["Thực tập 6 tháng tại doanh nghiệp trường giới thiệu","Học chuyên sâu Quản trị hoặc Marketing","Viết luận văn và thi tốt nghiệp","Có bằng để đi làm hoặc học tiếp"],"chi-phi/","Tính chi phí từng năm"],
 ["w-cu-nhan","Học tiếp lên cử nhân",["3 học kỳ tại PFH Göttingen, đối tác của trường","Cần tiếng Đức B2","Không bắt buộc, có thể đi làm trước","Sau cử nhân có thể học thạc sĩ"],"hoi-dap/","Xem câu hỏi thường gặp"]];
 const LG=[0,0,0,"<b>Ga cuối của chương trình nghề.</b> Sau năm thứ ba bạn có bằng Betriebswirt/-in.","<b>Chặng tùy chọn.</b> Dành cho bạn muốn có thêm bằng cử nhân."],hop=document.querySelector("#chitiet");
 let gaMo=-1;
@@ -30,7 +30,7 @@ function dat(){const l=ga[Math.max(0,gaMo)],y=l.getBoundingClientRect().top;nho.
 nho.addEventListener("change",dat);
 function mo(g){if(g==gaMo)return;const c=CT[g],l=gaMo>=0;gaMo=g;hop.innerHTML=`<img src="${G}anh/${c[0]}.webp" alt="" loading="lazy"><div><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join("")}</ul><a href="${G+c[3]}">${c[4]}</a></div>`;if(l){hop.classList.remove("doi-ga");void hop.offsetWidth;hop.classList.add("doi-ga")}dat()}
 /* bấm thẻ ga hoặc mô hình: ga 1 đến 3 trùng với trình độ, ga 4 và 5 chỉ để xem trước */
-window.chonGa=g=>{if(g<3){const t=+dang.dataset.g==g?dang:nut[[1,2,3][g]];t.click();return}
+window.chonGa=g=>{if(g<3){const t=+dang.dataset.g==g?dang:nut[[0,1,3][g]];t.click();return}
  to(g);nut.forEach(x=>x.setAttribute("aria-pressed",false));ketqua.innerHTML=LG[g];window.gaDang=[g,0];window.diTau&&diTau(g,0)};
 ga.forEach((l,i)=>l.querySelector("button").onclick=()=>chonGa(i));
 ve(dang)}
@@ -40,14 +40,14 @@ const xep=()=>{f.forEach((e,i)=>{let d=(i-c+n)%n;if(d>n/2)d-=n;const a=Math.abs(
 document.querySelector("#lui").onclick=()=>di(-1);document.querySelector("#toi").onclick=()=>di(1);
 v.onpointerdown=e=>x0=e.clientX;v.onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>36)di(d<0?1:-1);else{const b=v.getBoundingClientRect(),u=(e.clientX-b.left)/b.width;if(u<.24)di(-1);else if(u>.76)di(1)}};v.onpointercancel=()=>x0=null;xep()}
 /* lộ trình chuẩn bị: tính ngược từ kỳ khai giảng */
-if($("#kehoach")){const F=$("#kehoach"),ra=$("#kq-kehoach"),nay=new Date(),N=nay.getFullYear()*12+nay.getMonth(),ten=m=>`Tháng ${m%12+1}/${Math.floor(m/12)}`,HOC={0:10,1:5,2:0,3:0},kys=[];
+if($("#kehoach")){const F=$("#kehoach"),ra=$("#kq-kehoach"),nay=new Date(),N=nay.getFullYear()*12+nay.getMonth(),ten=m=>`Tháng ${m%12+1}/${Math.floor(m/12)}`,HOC={0:6,1:3,2:0,3:0,4:0},kys=[];
 for(let y=nay.getFullYear();y<nay.getFullYear()+4;y++)for(const t of[1,8])if(y*12+t>N+1)kys.push(y*12+t);
 F.ky.innerHTML=kys.map(k=>`<option value="${k}">${ten(k)}</option>`).join("");
 const batDau=(k,l,t)=>k-t-(l<2?8+HOC[l]:8),som=(l,t)=>kys.find(k=>batDau(k,l,t)>=N);let tuChon=false;
-const chay=e=>{const l=+F.td.value;if(e&&e.target.name=="td")F.tieng.value=l==3?"0":"6";const t=+F.tieng.value,s=som(l,t);if(e&&e.target.name=="ky")tuChon=true;if(!tuChon&&s)F.ky.value=s;const k=+F.ky.value,d=k-t,b=batDau(k,l,t),B=[];
- if(HOC[l])B.push([d-8-HOC[l],d-8,l?"Học tiếp đến B1":"Học tiếng Đức từ đầu đến B1",`Dự kiến khoảng ${HOC[l]} tháng nếu học đều. Thời gian thật tùy lớp và sức học của bạn.`]);
- B.push([l<2?d-9:d-8,0,"Chọn ngành và tính chi phí cùng gia đình","So sánh các ngành, lập bảng chi phí từng năm, hỏi rõ điều kiện."],[d-8,0,l<2?"Thi chứng chỉ B1 và gom giấy tờ":"Gom và dịch giấy tờ","Bằng tốt nghiệp THPT, học bạ, chứng chỉ tiếng Đức, hộ chiếu."],[d-7,d-6,"Đăng ký nhập học","Gửi đơn, nhận và ký hợp đồng học, sau đó trường xác nhận nhập học."],[d-6,d-2,"Nộp hồ sơ visa và chờ kết quả","Nộp càng sớm càng tốt vì thời gian xét do cơ quan Đức quyết định."],[d-2,d-1,"Tìm chỗ ở, mua bảo hiểm, đặt vé","Chỉ đặt vé không hoàn khi đã có visa."],[d,0,"Bay sang Hannover","Đăng ký cư trú và mở tài khoản trong những tuần đầu."]);
- if(t)B.push([d,k,`Khóa tiếng Đức ${t} tháng tại trường`,`Học phí ${so(t*400)}, mục tiêu B2.`]);B.push([k,0,"Khai giảng chương trình nghề","Bắt đầu 3 năm học tại Dr. Buhmann Schule."]);
+const chay=e=>{const l=+F.td.value;if(e&&e.target.name=="td")F.tieng.value=l==4?"0":l==3?"3":"6";const t=+F.tieng.value,s=som(l,t);if(e&&e.target.name=="ky")tuChon=true;if(!tuChon&&s)F.ky.value=s;const k=+F.ky.value,d=k-t,b=batDau(k,l,t),B=[];
+ if(HOC[l])B.push([d-8-HOC[l],d-8,l?"Học tiếp đến A2":"Học tiếng Đức từ đầu đến A2",`Dự kiến khoảng ${HOC[l]} tháng nếu học đều. Thời gian thật tùy lớp và sức học của bạn.`]);
+ B.push([l<2?d-9:d-8,0,"Chọn ngành và tính chi phí cùng gia đình","So sánh các ngành, lập bảng chi phí từng năm, hỏi rõ điều kiện."],[d-8,0,l<2?"Thi chứng chỉ A2 và gom giấy tờ":"Gom và dịch giấy tờ","Bằng tốt nghiệp THPT, học bạ, chứng chỉ tiếng Đức, hộ chiếu."],[d-7,d-6,"Đăng ký nhập học","Gửi đơn, nhận và ký hợp đồng học, sau đó trường xác nhận nhập học."],[d-6,d-2,"Nộp hồ sơ visa và chờ kết quả","Nộp càng sớm càng tốt vì thời gian xét do cơ quan Đức quyết định."],[d-2,d-1,"Tìm chỗ ở, mua bảo hiểm, đặt vé","Chỉ đặt vé không hoàn khi đã có visa."],[d,0,"Bay sang Hannover","Đăng ký cư trú và mở tài khoản trong những tuần đầu."]);
+ if(t)B.push([d,k,`Khóa tiếng Đức ${t} tháng tại trường`,`Học phí ${so(t*400)}. Bạn vừa học vừa làm quen với thành phố.`]);B.push([k,0,"Khai giảng chương trình nghề","Bắt đầu 3 năm học tại Dr. Buhmann Schule."]);
  const kip=b>=N;ra.innerHTML=`<p class="kl ${kip?"":"tre"}">${kip?`Kỳ ${ten(k).toLowerCase()} <b>còn kịp</b>. Bạn nên bắt đầu chậm nhất ${ten(b).toLowerCase()}.`:`Kỳ ${ten(k).toLowerCase()} <b>khá gấp</b> với trình độ hiện tại.${s?` Kỳ phù hợp hơn là <button type="button" data-ky="${s}">${ten(s).toLowerCase()}</button>.`:""}`}</p><ol class="moc-tg">${B.map(x=>`<li class="${x[0]<N&&(x[1]||x[0])<N?"da-qua":""}"><time>${ten(x[0])}${x[1]>x[0]?` đến ${ten(x[1]).toLowerCase()}`:""}</time><b>${x[2]}</b><span>${x[3]}</span></li>`).join("")}</ol>`;
  const n=ra.querySelector("[data-ky]");if(n)n.onclick=()=>{F.ky.value=n.dataset.ky;tuChon=true;chay()}};
 F.onchange=chay;F.onsubmit=e=>e.preventDefault();chay()}
@@ -62,7 +62,7 @@ F.oninput=chay;F.onsubmit=e=>e.preventDefault();$("#cp-lai").onclick=()=>{F.rese
 /* danh sách giấy tờ: dấu tích chỉ lưu trên máy của khách */
 if($("#giayto")){const o=$$("#giayto input"),K="buhmann-giay-to";let l=[];try{l=JSON.parse(localStorage.getItem(K))||[]}catch(e){}o.forEach(x=>x.checked=l.includes(x.value));const ve=()=>{const c=o.filter(x=>x.checked);$("#gt-so").textContent=`${c.length} / ${o.length}`;$("#gt-thanh").style.transform=`scaleX(${c.length/o.length})`;try{localStorage.setItem(K,JSON.stringify(c.map(x=>x.value)))}catch(e){}};$("#giayto").onchange=ve;ve()}
 /* khảo sát nằm trong trang: tải khi sắp cuộn tới, cao theo nội dung */
-if($("#ks")){const k=document.querySelector("#ks"),h=document.querySelector("#khao-sat"),n=new URLSearchParams(location.search).get("nguon")||(document.documentElement.dataset.trang||"landing"),tai=()=>{if(!k.src)k.src=G+"qr/index.html?nhung=1&nguon="+encodeURIComponent(n)};
+if($("#ks")){const k=document.querySelector("#ks"),h=document.querySelector("#khao-sat"),n=new URLSearchParams(location.search).get("nguon")||(document.documentElement.dataset.trang||"landing"),tai=()=>{if(!k.src)k.src=G+"qr/?nhung=1&nguon="+encodeURIComponent(n)};
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){tai();o.disconnect()}},{rootMargin:"900px"}).observe(h);document.querySelectorAll('[href="#khao-sat"]').forEach(a=>a.addEventListener("click",tai));
 addEventListener("message",e=>{if(e.source!==k.contentWindow||!e.data||!e.data.khaoSat)return;if(+e.data.cao>0)k.style.setProperty("--cao",Math.min(6000,+e.data.cao)+"px");if(e.data.cuon&&k.getBoundingClientRect().top<70)scrollTo({top:k.getBoundingClientRect().top+scrollY-90,behavior:"smooth"})})}
 /* lời của chú cú */
