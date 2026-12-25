@@ -65,6 +65,8 @@ if($("#giayto")){const o=$$("#giayto input"),K="buhmann-giay-to";let l=[];try{l=
 if($("#ks")){const k=document.querySelector("#ks"),h=document.querySelector("#khao-sat"),n=new URLSearchParams(location.search).get("nguon")||(document.documentElement.dataset.trang||"landing"),tai=()=>{if(!k.src)k.src=G+"qr/?nhung=1&nguon="+encodeURIComponent(n)};
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){tai();o.disconnect()}},{rootMargin:"900px"}).observe(h);document.querySelectorAll('[href="#khao-sat"]').forEach(a=>a.addEventListener("click",tai));
 addEventListener("message",e=>{if(e.source!==k.contentWindow||!e.data||!e.data.khaoSat)return;if(+e.data.cao>0)k.style.setProperty("--cao",Math.min(6000,+e.data.cao)+"px");if(e.data.cuon&&k.getBoundingClientRect().top<70)scrollTo({top:k.getBoundingClientRect().top+scrollY-90,behavior:"smooth"})})}
+/* báo mẫu giao diện đang dùng cho khảo sát bên trong khung */
+if($("#ks")){const k=$("#ks"),bao=()=>k.src&&k.contentWindow.postMessage({giaoDien:document.documentElement.dataset.giaoDien||"mac-dinh"},"*");k.addEventListener("load",bao);document.addEventListener("giaodien",bao)}
 /* lời của chú cú */
 window.noi=function(t){const l=document.querySelector("#loi");l.textContent=t;l.classList.remove("nay");void l.offsetWidth;l.classList.add("nay")}
 /* thẻ nghiêng theo con trỏ */
